@@ -159,7 +159,7 @@ public final class MainActivity extends Activity {
         try{
             try{
                 try(OutputStream out=new FileOutputStream(tmp)){enhanced=PhotoEngine.render(data,p,iso,out);}
-                if(enhanced){ExifInterface src=new ExifInterface(new ByteArrayInputStream(data));ExifInterface dst=new ExifInterface(tmp.getAbsolutePath());for(String tag:new String[]{ExifInterface.TAG_ORIENTATION,ExifInterface.TAG_DATETIME,ExifInterface.TAG_DATETIME_ORIGINAL,ExifInterface.TAG_EXPOSURE_TIME,ExifInterface.TAG_F_NUMBER,ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY,ExifInterface.TAG_FOCAL_LENGTH}){String v=src.getAttribute(tag);if(v!=null)dst.setAttribute(tag,v);}dst.saveAttributes();}
+                if(enhanced){ExifInterface src=new ExifInterface(new ByteArrayInputStream(data));ExifInterface dst=new ExifInterface(tmp.getAbsolutePath());for(String tag:new String[]{ExifInterface.TAG_ORIENTATION,ExifInterface.TAG_DATETIME,ExifInterface.TAG_DATETIME_ORIGINAL,ExifInterface.TAG_EXPOSURE_TIME,ExifInterface.TAG_F_NUMBER,ExifInterface.TAG_ISO_SPEED_RATINGS,ExifInterface.TAG_FOCAL_LENGTH}){String v=src.getAttribute(tag);if(v!=null)dst.setAttribute(tag,v);}dst.saveAttributes();}
             }catch(Exception|OutOfMemoryError e){enhanced=false;}
             ContentValues cv=new ContentValues();cv.put(MediaStore.Images.Media.DISPLAY_NAME,"HC_"+System.currentTimeMillis()+".jpg");cv.put(MediaStore.Images.Media.MIME_TYPE,"image/jpeg");cv.put(MediaStore.Images.Media.RELATIVE_PATH,"DCIM/Heureca");cv.put(MediaStore.Images.Media.IS_PENDING,1);
             Uri u=getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,cv);if(u==null)throw new IOException("MediaStore indisponível");
