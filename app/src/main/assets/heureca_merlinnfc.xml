@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<heureca version="1" device="merlinnfc">
+    <!-- Initial visual tuning, not a measured color calibration. Parameters are consumed by PhotoEngine. -->
+    <profile facing="back" cameraId="0" sensor="Samsung S5KGM1SP" width="4000" height="2992" jpegQuality="100" saturation="1.08" contrast="1.04" shadowLift="0.035" highlightRollOff="0.04" sharpness="0.23" noiseThreshold="7" />
+    <profile facing="front" cameraId="1" sensor="OmniVision OV13B10" width="4096" height="3072" jpegQuality="100" saturation="1.03" contrast="1.02" shadowLift="0.045" highlightRollOff="0.035" sharpness="0.14" noiseThreshold="9" />
+    <profile facing="wide" cameraId="21" sensor="Samsung S5K4H7" width="3264" height="2448" jpegQuality="100" saturation="1.05" contrast="1.03" shadowLift="0.035" highlightRollOff="0.04" sharpness="0.18" noiseThreshold="9" />
+</heureca>

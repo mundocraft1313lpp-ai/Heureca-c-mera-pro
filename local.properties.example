@@ -1,0 +1,2 @@
+# Apenas build local; GitHub Actions configura o SDK automaticamente.
+# sdk.dir=/caminho/para/Android/Sdk
